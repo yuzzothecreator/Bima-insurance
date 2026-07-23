@@ -1,0 +1,37 @@
+# Dependencies
+/vendor/
+composer.phar
+
+# Local / secrets
+.env
+.env.*
+!.env.example
+includes/db.local.php
+
+# Runtime uploads (keep folder)
+/uploads/*
+!/uploads/.gitkeep
+/member/uploads/
+**/uploads/*
+!**/uploads/.gitkeep
+
+# Ngrok / binaries
+ngrok.exe
+ngrok.zip
+*.exe
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs / cache
+*.log
+/tmp/
+/cache/
+
+# XAMPP / PHP
+phpinfo.php
