@@ -150,7 +150,8 @@ try {
         body.sidebar-collapsed .main-content { margin-left: 80px; /* ... */ }
         /* Add other necessary styles */
     </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body class=""> <div class="sidebar">
          <div class="sidebar-header">

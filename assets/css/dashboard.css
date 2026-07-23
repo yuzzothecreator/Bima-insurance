@@ -1,0 +1,116 @@
+/* Dashboard polish — works with existing sidebar layouts */
+@import url("./app.css");
+
+body {
+  background: var(--bg) !important;
+  font-family: var(--font) !important;
+  color: var(--text) !important;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, var(--navy) 0%, #071523 100%) !important;
+  box-shadow: 4px 0 24px rgba(11, 31, 51, 0.18) !important;
+}
+
+.sidebar-header h2,
+.sidebar .sidebar-header h2 {
+  color: #fff !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+  background: rgba(15, 118, 110, 0.22) !important;
+  border-left-color: var(--teal) !important;
+}
+
+.header {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+  border-radius: var(--radius) !important;
+}
+
+.header h1 {
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.main-content {
+  background: transparent !important;
+}
+
+.card,
+.stat-card,
+.dashboard-card,
+.content-card,
+.table-container,
+.form-container {
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+  background: var(--surface) !important;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table th {
+  background: #f7fafc !important;
+  color: var(--muted) !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600 !important;
+}
+
+table td,
+table th {
+  border-bottom: 1px solid var(--border) !important;
+  padding: 0.75rem 0.85rem !important;
+}
+
+.btn,
+button[type="submit"],
+.button,
+.login-button {
+  border-radius: 10px !important;
+  font-family: var(--font) !important;
+  font-weight: 600 !important;
+}
+
+input,
+select,
+textarea {
+  border-radius: 10px !important;
+  border-color: var(--border) !important;
+  font-family: var(--font) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--teal) !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15) !important;
+  outline: none !important;
+}
+
+.badge,
+.status,
+.status-badge {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.page-header h2 {
+  color: var(--navy) !important;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  color: var(--muted) !important;
+}

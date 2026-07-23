@@ -246,7 +246,8 @@ if (!isset($_SESSION['csrf_token'])) {
         @media (max-width: 576px) { body { flex-direction: column; } .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; align-items: center; padding: 5px 10px; transform: translateX(0); box-shadow: 0 2px 5px rgba(0,0,0,0.1);} .sidebar.active {transform: translateX(0);} .sidebar-header { display: none; } .sidebar-menu { display: flex; flex-direction: row; overflow-x: auto; flex-grow: 0; height: auto; max-height: none; border: none; padding-left: 0;} .sidebar-menu li { margin-bottom: 0; margin-right: 5px; } .sidebar-menu a { padding: 8px 12px; border-left: none; border-bottom: 3px solid transparent; white-space: nowrap; } .sidebar-menu a:hover, .sidebar-menu a.active { border-left: none; border-bottom-color: var(--oxford-gold); background: none; box-shadow: none; padding-left: 12px;} .sidebar-menu i { margin-right: 5px; font-size: 1rem; } .sidebar-menu span { opacity: 1; width: auto; display: inline; font-size: 0.9rem; } .sidebar-footer, .menu-divider { display: none; } .main-content { margin-left: 0; width: 100%; padding: 15px; } .header { flex-direction: column; align-items: flex-start; } .sidebar-toggle-btn { display: none; } .user-info { width: 100%; justify-content: flex-start; margin-top: 10px; } .content-wrapper { padding: 20px; } .claim-form { max-width: 100%; } }
 
     </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body class="">
     <div class="sidebar">

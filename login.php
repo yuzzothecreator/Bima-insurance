@@ -1,10 +1,10 @@
-<?php
+﻿<?php
 // login.php - Handles user login and role-based redirection
 // REWRITTEN - Adjusted session handling timing
 
-// Force Error Reporting during debugging (REMOVE FOR PRODUCTION)
+// Quiet errors in the browser; keep them in the log
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 
 // Start session if not already started
 // NOTE: It's crucial session_start() is called BEFORE any output or session access
@@ -24,7 +24,7 @@ if (isset($_SESSION['user']) && isset($_SESSION['user']['id']) && isset($_SESSIO
         'police' => 'police/dashboard.php',
         'fire_brigade' => 'fire_brigade/dashboard.php',
         'local_gov' => 'local_gov/dashboard.php',
-        'doctor' => 'doctor/dashboard.php'
+        'doctor' => 'Doctor/dashboard.php'
     ];
     $destination = $redirect_map[$role] ?? 'login.php?error=InvalidRoleRedirect'; // Specific error if role fails mapping
     // Prevent redirecting to login page if already on login page
@@ -106,7 +106,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && $db_connection_ok) {
 
                 // ** 3. Role-based redirection **
                 $role = $user['role'];
-                $redirect_map = [ /* Same map as before */ 'admin' => 'admin/dashboard.php', 'company_admin' => 'company_admin/dashboard.php', 'assessor' => 'assessor/dashboard.php', 'member' => 'member/dashboard.php', 'police' => 'police/dashboard.php', 'fire_brigade' => 'fire_brigade/dashboard.php', 'local_gov' => 'local_gov/dashboard.php', 'doctor' => 'doctor/dashboard.php' ];
+                $redirect_map = [
+                    'admin' => 'admin/dashboard.php',
+                    'company_admin' => 'company_admin/dashboard.php',
+                    'assessor' => 'assessor/dashboard.php',
+                    'member' => 'member/dashboard.php',
+                    'police' => 'police/dashboard.php',
+                    'fire_brigade' => 'fire_brigade/dashboard.php',
+                    'local_gov' => 'local_gov/dashboard.php',
+                    'doctor' => 'Doctor/dashboard.php',
+                ];
                 $destination = $redirect_map[$role] ?? 'login.php?error=InvalidRole';
 
                 // ** 4. Explicitly close session write before redirect **
@@ -132,10 +141,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && $db_connection_ok) {
 } elseif ($_SERVER["REQUEST_METHOD"] == "POST" && !$db_connection_ok) { /* Error msg already set */ }
 
 
-// --- Handle potential error/success messages passed via GET ---
-if (isset($_GET['error'])) { /* ... handle errors ... */ }
-if (isset($_GET['logout'])) { /* ... handle logout ... */ }
-if (isset($_GET['registered'])) { /* ... handle registration ... */ }
+
+// --- Handle potential error/success messages passed via GET / session ---
+if (isset($_GET['error'])) {
+    $code = $_GET['error'];
+    $map = [
+        'AccessDenied' => 'Please sign in with an authorized account.',
+        'InvalidRole' => 'Your account role is not recognized. Contact support.',
+        'InvalidRoleRedirect' => 'Unable to route your role. Contact support.',
+    ];
+    $error_message = $map[$code] ?? 'Sign-in required.';
+}
+if (isset($_GET['logout'])) {
+    $success_message = 'You have been signed out successfully.';
+}
+if (isset($_GET['registered']) || !empty($_SESSION['register_success'])) {
+    $success_message = $_SESSION['register_success'] ?? 'Registration successful. You can now sign in.';
+    unset($_SESSION['register_success']);
+}
 
 ?>
 <!DOCTYPE html>
@@ -144,205 +167,41 @@ if (isset($_GET['registered'])) { /* ... handle registration ... */ }
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - ClaimsPro</title>
-    <style>
-        /* === Internal CSS for Login Page === */
-        :root {
-            /* Theme variables */
-            --oxford-blue: #002147;
-            --oxford-light-blue: #1a4b8c;
-            --oxford-dark: #001021;
-            --oxford-white: #f8f9fa;
-            --oxford-gray: #6c757d;
-            --dark-gray: #495057;
-            --light-gray: #e9ecef;
-            --border-color: #ced4da;
-            --text-color: #212529;
-            --error-text: #721c24;
-            --error-bg: #f8d7da;
-            --error-border: #f5c6cb;
-            --success-text: #155724;
-            --success-bg: #d4edda;
-            --success-border: #c3e6cb;
-            --focus-ring-color: rgba(0, 33, 71, 0.25);
-            --font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            height: 100%;
-        }
-
-        body {
-            font-family: var(--font-family);
-            background-color: var(--oxford-white);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            line-height: 1.6;
-            color: var(--text-color);
-        }
-
-        .login-container {
-            background-color: #fff;
-            padding: 40px 50px;
-            border-radius: 10px;
-            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 450px;
-            text-align: center;
-        }
-
-        .login-logo img {
-            max-width: 150px;
-            margin-bottom: 25px;
-        }
-
-        .login-container h1 {
-            color: var(--oxford-blue);
-            margin-bottom: 10px;
-            font-size: 1.8rem;
-            font-weight: 600;
-        }
-
-        .login-container p {
-            color: var(--dark-gray);
-            margin-bottom: 30px;
-            font-size: 1rem;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--text-color);
-            font-size: 0.95rem;
-        }
-
-        .form-group input[type="text"],
-        .form-group input[type="email"],
-        .form-group input[type="password"] {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 1rem;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .form-group input:focus {
-            border-color: var(--oxford-light-blue);
-            outline: none;
-            box-shadow: 0 0 0 3px var(--focus-ring-color);
-        }
-
-        .login-button {
-            background-color: var(--oxford-blue);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            font-weight: 500;
-            transition: background-color 0.3s ease;
-            width: 100%;
-            margin-top: 10px;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .login-button:hover {
-            background-color: var(--oxford-dark);
-        }
-
-        .login-links {
-            margin-top: 25px;
-            font-size: 0.9rem;
-        }
-
-        .login-links a {
-            color: var(--oxford-blue);
-            text-decoration: none;
-            margin: 0 10px;
-        }
-
-        .login-links a:hover {
-            text-decoration: underline;
-            color: var(--oxford-light-blue);
-        }
-
-        .message {
-            padding: 12px 15px;
-            margin-bottom: 20px;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            border: 1px solid transparent;
-            text-align: left;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .message i {
-            font-size: 1.1em;
-            flex-shrink: 0;
-        }
-
-        .message-error {
-            color: var(--error-text);
-            background-color: var(--error-bg);
-            border-color: var(--error-border);
-        }
-
-        .message-success {
-            color: var(--success-text);
-            background-color: var(--success-bg);
-            border-color: var(--success-border);
-        }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
-    <div class="login-container">
-        <div class="login-logo">
-            <img src="assets/images/logo.png" alt="ClaimsPro Logo" onerror="this.style.display='none'; this.onerror=null;">
+<body class="auth-page">
+    <div class="auth-card">
+        <div class="brand-row">
+            <span class="brand-mark">CP</span>
+            <strong style="color:var(--navy);">ClaimsPro</strong>
         </div>
-        <h1>Welcome Back!</h1>
-        <p>Please sign in to continue</p>
+        <h1>Welcome back</h1>
+        <p class="subtitle">Sign in to manage claims for your role.</p>
 
         <?php if (!empty($error_message)): ?>
-            <div class="message message-error"> <i class="fas fa-exclamation-triangle"></i> <?= htmlspecialchars($error_message) ?> </div>
+            <div class="message message-error"><i class="fas fa-triangle-exclamation"></i> <?= htmlspecialchars($error_message) ?></div>
         <?php endif; ?>
         <?php if (!empty($success_message)): ?>
-            <div class="message message-success"> <i class="fas fa-check-circle"></i> <?= htmlspecialchars($success_message) ?> </div>
+            <div class="message message-success"><i class="fas fa-circle-check"></i> <?= htmlspecialchars($success_message) ?></div>
         <?php endif; ?>
 
         <form action="login.php" method="POST" novalidate>
             <div class="form-group">
-                <label for="username">Username or Email</label>
-                <input type="text" id="username" name="username" value="<?= htmlspecialchars($input_username) ?>" required>
+                <label for="username">Username or email</label>
+                <input type="text" id="username" name="username" value="<?= htmlspecialchars($input_username) ?>" required autocomplete="username">
             </div>
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" required autocomplete="current-password">
             </div>
-            <button type="submit" class="login-button"> <i class="fas fa-sign-in-alt"></i> Sign In </button>
+            <button type="submit" class="btn btn-navy btn-block"><i class="fas fa-right-to-bracket"></i> Sign in</button>
         </form>
 
-        <div class="login-links">
-            <a href="register.php">Create an Account</a> | <a href="forgot_password.php">Forgot Password?</a>
+        <div class="auth-links">
+            <a href="register.php">Create an account</a>
+            ·
+            <a href="index.php">Back to home</a>
         </div>
     </div>
 </body>

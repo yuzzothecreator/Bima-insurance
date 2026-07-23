@@ -160,176 +160,58 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // If errors occurred, the script continues and displays the form with errors below
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - ClaimsPro</title>
-    <style>
-        /* --- Internal CSS - Oxford Interface Theme (adapted from login) --- */
-        :root { /* Theme variables */
-             --oxford-blue: #002147;
-             --oxford-light-blue: #6fa8dc;
-             --oxford-gold: #ffd700;
-             --oxford-white: #f8f8f8;
-             --oxford-gray: #e6e6e6;
-             --success-green: #4CAF50; /* Added */
-             --error-red: #F44336; /* Added */
-             --success-bg: #d4edda; /* Added */
-             --success-text: #155724; /* Added */
-             --success-border: #c3e6cb; /* Added */
-             --error-bg: #f8d7da; /* Added */
-             --error-text: #721c24; /* Added */
-             --error-border: #f5c6cb; /* Added */
-             --border-color: #ced4da; /* Slightly darker border */
-             --text-color: #212529; /* Input text color */
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f2f5; /* Light grey background */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px 0; /* Add padding for scroll */
-            margin: 0;
-        }
-        .register-container { /* Changed class name */
-            background-color: #ffffff;
-            padding: 30px 40px; /* Adjusted padding */
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 450px; /* Slightly wider? */
-            text-align: center;
-        }
-        .register-container h2 {
-            color: var(--oxford-blue);
-            margin-bottom: 25px;
-        }
-        .form-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #495057;
-            font-weight: 500;
-        }
-        .form-group input,
-        .form-group select { /* Added select */
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ced4da;
-            border-radius: 6px;
-            font-size: 1rem;
-            box-sizing: border-box;
-            color: var(--text-color); /* Ensure text is visible */
-        }
-        .form-group input:focus,
-        .form-group select:focus { /* Added select */
-            border-color: var(--oxford-light-blue);
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(111, 168, 220, 0.25);
-        }
-         .form-group select {
-            appearance: none; /* Remove default arrow */
-            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23002147%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow */
-            background-repeat: no-repeat;
-            background-position: right .8em top 50%; /* Position arrow */
-            background-size: .65em auto; /* Arrow size */
-            padding-right: 2.5em; /* Make space for arrow */
-             cursor: pointer;
-        }
-        .error-message-box { /* Changed class name */
-            color: var(--error-text);
-            background-color: var(--error-bg);
-            border: 1px solid var(--error-border);
-            padding: 12px; /* Adjusted padding */
-            border-radius: 6px;
-            margin-bottom: 20px;
-            text-align: left; /* Changed alignment */
-            font-size: 0.9rem;
-        }
-        .error-message-box ul { /* Style list */
-            margin: 10px 0 0 20px; /* Add margin and indent */
-            padding: 0;
-        }
-         .error-message-box li {
-            margin-bottom: 5px;
-        }
-        .submit-btn {
-            background-color: var(--oxford-blue);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            width: 100%;
-            margin-top: 10px; /* Added margin */
-        }
-        .submit-btn:hover {
-            background-color: #011a38; /* Darker shade */
-        }
-        .login-link { /* Changed class name */
-            margin-top: 25px;
-            font-size: 0.9rem;
-            color: #6c757d;
-        }
-        .login-link a {
-            color: var(--oxford-blue);
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .login-link a:hover {
-            text-decoration: underline;
-        }
-        .required-indicator { color: var(--error-red); margin-left: 4px; font-weight: bold; }
-    </style>
+    <link rel="stylesheet" href="assets/css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
-    <div class="register-container">
-        <h2>Create New Account</h2>
+<body class="auth-page">
+    <div class="auth-card" style="max-width:460px;">
+        <div class="brand-row">
+            <span class="brand-mark">CP</span>
+            <strong style="color:var(--navy);">ClaimsPro</strong>
+        </div>
+        <h1>Create account</h1>
+        <p class="subtitle">Register as a member to submit and track claims.</p>
 
         <?php if (!empty($errors)): ?>
-            <div class="error-message-box">
-                <strong>Please fix the following issues:</strong>
-                <ul>
-                    <?php foreach ($errors as $error): ?>
-                        <li><?= htmlspecialchars($error) ?></li>
-                    <?php endforeach; ?>
-                </ul>
+            <div class="message message-error">
+                <i class="fas fa-triangle-exclamation"></i>
+                <div>
+                    <strong>Please fix the following:</strong>
+                    <ul style="margin:0.4rem 0 0 1rem;padding:0;">
+                        <?php foreach ($errors as $error): ?>
+                            <li><?= htmlspecialchars($error) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
             </div>
         <?php endif; ?>
 
         <form action="register.php" method="POST" novalidate>
             <div class="form-group">
-                <label for="username">Username <span class="required-indicator">*</span></label>
-                <input type="text" id="username" name="username" required value="<?= htmlspecialchars($input_username) ?>" maxlength="100" placeholder="Letters, numbers, underscore only">
+                <label for="username">Username *</label>
+                <input type="text" id="username" name="username" required value="<?= htmlspecialchars($input_username) ?>" maxlength="100">
             </div>
-             <div class="form-group">
-                <label for="full_name">Full Name (Optional)</label>
+            <div class="form-group">
+                <label for="full_name">Full name</label>
                 <input type="text" id="full_name" name="full_name" value="<?= htmlspecialchars($input_full_name) ?>" maxlength="100">
             </div>
             <div class="form-group">
-                <label for="email">Email Address <span class="required-indicator">*</span></label>
-                <input type="email" id="email" name="email" required value="<?= htmlspecialchars($input_email) ?>" maxlength="255" placeholder="your.email@example.com">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required value="<?= htmlspecialchars($input_email) ?>" maxlength="255">
             </div>
             <div class="form-group">
-                <label for="company_id">Select Company <span class="required-indicator">*</span></label>
+                <label for="company_id">Insurance company *</label>
                 <select id="company_id" name="company_id" required>
                     <option value="">-- Select your company --</option>
                     <?php if (!empty($companies)): ?>
                         <?php foreach ($companies as $company): ?>
-                            <option value="<?= htmlspecialchars($company['id']) ?>"
-                                <?= ($input_company_id == $company['id']) ? 'selected' : '' ?>>
+                            <option value="<?= htmlspecialchars($company['id']) ?>" <?= ($input_company_id == $company['id']) ? 'selected' : '' ?>>
                                 <?= htmlspecialchars($company['name']) ?>
                             </option>
                         <?php endforeach; ?>
@@ -339,18 +221,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </select>
             </div>
             <div class="form-group">
-                <label for="password">Password <span class="required-indicator">*</span></label>
-                <input type="password" id="password" name="password" required minlength="8" placeholder="Minimum 8 characters">
+                <label for="password">Password *</label>
+                <input type="password" id="password" name="password" required minlength="8">
             </div>
-             <div class="form-group">
-                <label for="password_confirm">Confirm Password <span class="required-indicator">*</span></label>
+            <div class="form-group">
+                <label for="password_confirm">Confirm password *</label>
                 <input type="password" id="password_confirm" name="password_confirm" required minlength="8">
             </div>
-            <button type="submit" class="submit-btn" <?= !empty($fetch_comp_error) ? 'disabled' : '' ?>>Register</button>
+            <button type="submit" class="btn btn-navy btn-block" <?= !empty($fetch_comp_error) ? 'disabled' : '' ?>>Create account</button>
         </form>
 
-        <div class="login-link">
-            Already have an account? <a href="login.php">Login here</a>
+        <div class="auth-links">
+            Already have an account? <a href="login.php">Sign in</a>
         </div>
     </div>
 </body>
