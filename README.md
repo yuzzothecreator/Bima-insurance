@@ -14,7 +14,16 @@ Baseline for refactor. Multi-role web app (member, admin, assessor, police, doct
 4. Open `http://localhost/Bima/Bima/`
 
 ## Setup (Linux / Cloud Agent)
-Requires PHP 8.x (with `pdo_mysql`, `mbstring`, `curl`), Composer, and MariaDB/MySQL.
+One-shot bootstrap (installs PHP/Composer/MariaDB if missing, installs
+dependencies, and creates + seeds the database):
+
+```
+bash scripts/install.sh   # idempotent
+bash scripts/start.sh      # starts MariaDB, serves on http://localhost:8000
+```
+
+Or run the steps manually (requires PHP 8.x with `pdo_mysql`/`mbstring`/`curl`,
+Composer, and MariaDB/MySQL already installed):
 
 1. `composer install --no-interaction`
 2. `bash scripts/setup-db.sh` — starts MariaDB, creates the `baraka` database,
