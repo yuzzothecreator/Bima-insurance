@@ -156,6 +156,7 @@ INSERT INTO insurance_companies (id, name, contact_email, contact_phone, address
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
 INSERT INTO users (username, password, full_name, email, company_id, role) VALUES
+    ('admin',        '$2y$10$69TAWsEI75FUHmDtSInwHut3QU1tUVlld4Rz2./ZtAETRWt.Pv47W', 'System Administrator', 'admin@claimspro.local',       NULL, 'admin'),
     ('companyadmin', '$2y$10$WrQ8.QuP6t2El3m9vIpow.7.QomxKJXXdXJlmMl/jNoyStBqI8ZY2', 'Baraka Company Admin', 'companyadmin@baraka.example', 1, 'company_admin'),
     ('assessor',     '$2y$10$WrQ8.QuP6t2El3m9vIpow.7.QomxKJXXdXJlmMl/jNoyStBqI8ZY2', 'Alex Assessor',        'assessor@baraka.example',     1, 'assessor'),
     ('member',       '$2y$10$WrQ8.QuP6t2El3m9vIpow.7.QomxKJXXdXJlmMl/jNoyStBqI8ZY2', 'Maria Member',         'member@example.com',          NULL, 'member')

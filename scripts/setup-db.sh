@@ -12,6 +12,20 @@ DB_NAME="baraka"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
+# PHP's default MySQL socket (pdo_mysql/mysqli) is /var/run/mysqld/mysqld.sock.
+# MariaDB's actual socket is /run/mysqld/mysqld.sock. These coincide only when
+# /var/run symlinks to /run; in some containers they are separate mounts, which
+# makes PDO fail with "[2002] No such file or directory". Point PHP at the real
+# socket path so includes/db.php (host=localhost) connects reliably.
+MARIADB_SOCK="/run/mysqld/mysqld.sock"
+if command -v php >/dev/null 2>&1; then
+    for conf_dir in /etc/php/*/cli/conf.d /etc/php/*/apache2/conf.d /etc/php/*/fpm/conf.d; do
+        [ -d "$conf_dir" ] || continue
+        printf 'pdo_mysql.default_socket = %s\nmysqli.default_socket = %s\n' \
+            "$MARIADB_SOCK" "$MARIADB_SOCK" | sudo tee "$conf_dir/99-mariadb-socket.ini" >/dev/null
+    done
+fi
+
 echo "[setup-db] Starting MariaDB..."
 sudo service mariadb start >/dev/null 2>&1 || sudo service mariadb restart >/dev/null 2>&1 || true
 
